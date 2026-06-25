@@ -1,0 +1,10 @@
+[Unit]
+Description=Generate the daily GitHub Radar newspaper
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/github-radar
+EnvironmentFile=-%h/.config/github-radar/deepseek.env
+ExecStart=%h/.local/bin/github-radar run

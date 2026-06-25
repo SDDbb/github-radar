@@ -1,0 +1,23 @@
+[project]
+name = "github-radar"
+version = "0.1.0"
+description = "Daily GitHub project discovery newspaper for the desktop workspace."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+github-radar = "github_radar.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["github_radar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

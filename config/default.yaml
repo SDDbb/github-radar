@@ -1,0 +1,74 @@
+workspace_root: ~/my-workspace
+output_root: data
+daily_size: 20
+discovery_count: 14
+tracked_count: 6
+related_count: 14
+exploration_count: 6
+gap_count: 3
+gap_readme_limit: 9
+readme_limit: 20
+request_budget_without_token: 50
+reject_cooldown_days: 90
+cheap_llm_router_bin: ~/.local/bin/cheap-llm-router
+summary_tier: flash
+
+related_topics:
+  agent: 1.0
+  llm: 1.0
+  rag: 0.9
+  mcp: 0.9
+  local-llm: 0.9
+  developer-tools: 0.8
+  automation: 0.8
+  knowledge-management: 0.8
+  financial-data: 0.7
+  speech-recognition: 0.7
+
+exploration_buckets:
+  - [database, storage-engine, sqlite]
+  - [security, sandbox, supply-chain]
+  - [observability, tracing, monitoring]
+  - [desktop, hci, accessibility]
+  - [scientific-computing, simulation, research-software]
+  - [creative-coding, graphics, audio]
+  - [edge-computing, embedded, hardware]
+  - [education, learning-tools, accessibility]
+
+# “缺口雷达”与上面的技术新闻链路独立。每项必须说明本地证据、候选需要
+# 提供的差异化能力和验收方式；不要把宽泛兴趣写成缺口。
+# EXAMPLE gaps — replace these with your own. Each gap must state local evidence,
+# the differentiating capability a candidate must provide, and how you'll validate
+# it. Don't write broad interests as gaps; the radar refuses to pad with lookalikes.
+workspace_gaps:
+  - id: example-llm-router-eval
+    title: Held-out evaluation for an LLM routing layer
+    project: my-router
+    evidence: The router was only tuned on one batch of ~50 samples; it needs held-out calibration before trusting its tier decisions.
+    search_query: "llm router benchmark evaluation language:Python archived:false"
+    required_terms: [llm, router]
+    differentiators: [benchmark, evaluation, calibration, held-out, dataset, threshold]
+    must_match_any: [held-out, holdout, train/test split, cross-validation, out-of-sample]
+    duplicate_terms: [gateway, proxy, provider]
+    validation: Imports existing JSONL samples, splits train/held-out, and reports routing accuracy, cost, and confidence intervals.
+    max_adoption_cost: medium
+  - id: example-data-reconcile
+    title: Cross-source field-level reconciliation for a data pipeline
+    project: my-pipeline
+    evidence: A multi-source fallback chain takes the first source that succeeds and never cross-checks the same field across sources, so it can't report conflicts/provenance.
+    search_query: "data reconciliation language:Python archived:false"
+    required_terms: [reconcile]
+    differentiators: [reconciliation, discrepancy, conflict, cross-source, provenance]
+    must_match_any: [data source, dataset, records, fields]
+    duplicate_terms: [etl, dashboard]
+    validation: Reconciles the same record across sources field by field and reports conflicts, timestamps, and origin rather than taking the first success.
+    max_adoption_cost: medium
+
+excluded_topics:
+  - cryptocurrency
+  - nft
+  - airdrop
+  - pump
+  - free api key
+  - leaked key
+  - shared account

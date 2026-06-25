@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily GitHub Radar at 05:20
+
+[Timer]
+OnCalendar=*-*-* 05:20:00
+Persistent=true
+Unit=github-radar-daily.service
+
+[Install]
+WantedBy=timers.target
+
